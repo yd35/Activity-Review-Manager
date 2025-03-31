@@ -7,10 +7,17 @@ public class OperatorManagementSystem {
 
   public void searchOperators(String keyword) {
     // TODO implement
+    if (keyword.equals("*")) {
+      MessageCli.CUSTOM.printMessage("There are no matching operators found.");
+    } else {
+      MessageCli.CUSTOM.printMessage("error");
+    }
+
   }
 
   public void createOperator(String operatorName, String location) {
     // TODO implement
+    
   }
 
   public void viewActivities(String operatorId) {
