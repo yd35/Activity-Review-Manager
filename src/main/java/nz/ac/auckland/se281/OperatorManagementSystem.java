@@ -1,5 +1,7 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
+
 import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
@@ -19,6 +21,9 @@ public class OperatorManagementSystem {
 
   public void createOperator(String operatorName, String location) {
     // TODO implement
+
+    ArrayList<Operator> operators = new ArrayList<>();
+
     Location locationFound = Location.fromString(location);
     String locationAsString = locationFound.getFullName();
 
@@ -30,7 +35,20 @@ public class OperatorManagementSystem {
       operatorInitials += word.charAt(0);
     }
 
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorInitials, locationAsString);
+    int count = 1;
+
+    for (Operator op : operators) {
+      if (op.getLocation().equals(location)) {
+        count++;
+      }
+    }
+
+    String operatorID = operatorInitials + "-" + location + "-" + String.format("%03d", count);
+
+    Operator operator = new Operator(operatorInitials, location, operatorID);
+    operators.add(operator);
+
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorID, locationAsString);
   }
 
   public void viewActivities(String operatorId) {
