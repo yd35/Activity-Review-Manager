@@ -14,6 +14,7 @@ public class OperatorManagementSystem {
 
   public void searchOperators(String keyword) {
     // TODO implement
+    
     keyword = keyword.toLowerCase().trim();
     
     // ArrayList that contains all operators that match the keyword
@@ -67,6 +68,13 @@ public class OperatorManagementSystem {
 
   public void createOperator(String operatorName, String location) {
     // TODO implement
+    
+    // Error handling for null or empty inputs
+    if (operatorName.equals(null) || operatorName.trim().isEmpty()) {
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
+    } else if (location.equals(null) || location.trim().isEmpty()) {
+      MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
+    }
 
     Location locationFound = Location.fromString(location);
     String locationAsString = locationFound.getFullName();
