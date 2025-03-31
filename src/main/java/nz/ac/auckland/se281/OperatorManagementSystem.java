@@ -1,5 +1,7 @@
 package nz.ac.auckland.se281;
 
+import nz.ac.auckland.se281.Types.Location;
+
 public class OperatorManagementSystem {
 
   // Do not change the parameters of the constructor
@@ -17,8 +19,10 @@ public class OperatorManagementSystem {
 
   public void createOperator(String operatorName, String location) {
     // TODO implement
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName, "x", location);
-    
+    Location locationFound = Location.fromString(location);
+    String locationAsString = locationFound.getFullName();
+
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName, "x", locationAsString);
   }
 
   public void viewActivities(String operatorId) {
