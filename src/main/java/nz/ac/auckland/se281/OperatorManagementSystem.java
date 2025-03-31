@@ -14,21 +14,53 @@ public class OperatorManagementSystem {
 
   public void searchOperators(String keyword) {
     // TODO implement
+    keyword = keyword.toLowerCase().trim();
+    
+    // ArrayList that contains all operators that match the keyword
+    ArrayList<Operator> matchingOperators = new ArrayList<>();
+
+    for (Operator op : operators) {
+      String name = op.getName().toLowerCase();
+      String fullLocation = op.getFullLocation().toLowerCase();
+      String abbreviatedLocation = op.getLocation();
+
+      if (name.contains(keyword) || fullLocation.contains(keyword) || abbreviatedLocation.contains(keyword)) {
+        matchingOperators.add(op);
+      }
+    }
     
     // Total number of operators
     int count = operators.size();
+    // Total number of matching operators
+    int matchingCount = matchingOperators.size();
 
-    if (count == 0) {
-      MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
-    } else if (count == 1) {
-      MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-      for (Operator op : operators) {
-        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
+    if (keyword.equals("*")) {
+      if (count == 0) {
+        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+      } else if (count == 1) {
+        MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+        for (Operator op : operators) {
+          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
+        }
+      } else {
+        MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(count), "s", ":");
+        for (Operator op : operators) {
+          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
+        }
       }
     } else {
-      MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(count), "s", ":");
-      for (Operator op : operators) {
-        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
+      if (matchingCount == 0) {
+        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+      } else if (matchingCount == 1) {
+        MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+        for (Operator op : matchingOperators) {
+          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
+        }
+      } else {
+        MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(matchingCount), "s", ":");
+        for (Operator op : matchingOperators) {
+          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
+        }
       }
     }
   }
