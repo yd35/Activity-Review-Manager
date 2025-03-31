@@ -26,6 +26,7 @@ public class OperatorManagementSystem {
 
     Location locationFound = Location.fromString(location);
     String locationAsString = locationFound.getFullName();
+    String abbreviatedLocation = locationFound.getLocationAbbreviation();
 
     String operatorInitials = "";
     String words[] = operatorName.split(" ");
@@ -36,16 +37,16 @@ public class OperatorManagementSystem {
     }
 
     int count = 1;
-
+    // Loop through the operators to check if the operator already exists
     for (Operator op : operators) {
-      if (op.getLocation().equals(location)) {
+      if (op.getLocation().equals(abbreviatedLocation)) {
         count++;
       }
     }
 
-    String operatorID = operatorInitials + "-" + location + "-" + String.format("%03d", count);
+    String operatorID = operatorInitials + "-" + abbreviatedLocation + "-" + String.format("%03d", count);
 
-    Operator operator = new Operator(operatorInitials, location, operatorID);
+    Operator operator = new Operator(operatorInitials, abbreviatedLocation, operatorID);
     operators.add(operator);
 
     MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorID, locationAsString);
