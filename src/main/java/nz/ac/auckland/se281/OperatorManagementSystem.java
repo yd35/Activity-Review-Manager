@@ -43,6 +43,14 @@ public class OperatorManagementSystem {
     String operatorInitials = "";
     String words[] = operatorName.split(" ");
 
+    // Checking if a duplicate operator exists
+    for (Operator op : operators) {
+      if (op.getName().equals(operatorName) && op.getLocation().equals(abbreviatedLocation)) {
+        MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(operatorName, op.getFullLocation());
+        return;
+      }
+    }
+
     // Loop through the operator name appending the first letter to operatorInitials
     for (String word : words) {
       operatorInitials += word.charAt(0);
@@ -56,8 +64,10 @@ public class OperatorManagementSystem {
       }
     }
 
+    // Creating/concatenating the operatorID
     String operatorID = operatorInitials + "-" + abbreviatedLocation + "-" + String.format("%03d", count);
 
+    // Creating and adding a new operator to the class level arraylist: operators
     Operator operator = new Operator(operatorName, abbreviatedLocation, operatorID);
     operators.add(operator);
 
