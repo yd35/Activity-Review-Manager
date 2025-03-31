@@ -22,7 +22,15 @@ public class OperatorManagementSystem {
     Location locationFound = Location.fromString(location);
     String locationAsString = locationFound.getFullName();
 
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName, "x", locationAsString);
+    String operatorInitials = "";
+    String words[] = operatorName.split(" ");
+
+    // Loop through the operator name appending the first letter to operatorInitials
+    for (String word : words) {
+      operatorInitials += word.charAt(0);
+    }
+
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorInitials, locationAsString);
   }
 
   public void viewActivities(String operatorId) {
