@@ -6,23 +6,35 @@ import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
 
+  // List of operators moved to the class level to be accessible in all methods
+  private ArrayList<Operator> operators = new ArrayList<>();
+
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
 
   public void searchOperators(String keyword) {
     // TODO implement
-    if (keyword.equals("*")) {
-      MessageCli.CUSTOM.printMessage("There are no matching operators found.");
-    } else {
-      MessageCli.CUSTOM.printMessage("error");
-    }
+    
+    // Total number of operators
+    int count = operators.size();
 
+    if (count == 0) {
+      MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+    } else if (count == 1) {
+      MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+      for (Operator op : operators) {
+        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorID(), op.getFullLocation());
+      }
+    } else {
+      MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(count), "s", ":");
+      for (Operator op : operators) {
+        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorID(), op.getFullLocation());
+      }
+    }
   }
 
   public void createOperator(String operatorName, String location) {
     // TODO implement
-
-    ArrayList<Operator> operators = new ArrayList<>();
 
     Location locationFound = Location.fromString(location);
     String locationAsString = locationFound.getFullName();
@@ -46,7 +58,7 @@ public class OperatorManagementSystem {
 
     String operatorID = operatorInitials + "-" + abbreviatedLocation + "-" + String.format("%03d", count);
 
-    Operator operator = new Operator(operatorInitials, abbreviatedLocation, operatorID);
+    Operator operator = new Operator(operatorName, abbreviatedLocation, operatorID);
     operators.add(operator);
 
     MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorID, locationAsString);

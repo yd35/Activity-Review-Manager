@@ -1,5 +1,7 @@
 package nz.ac.auckland.se281;
 
+import nz.ac.auckland.se281.Types.Location;
+
 public class Operator {
 
   private String name;
@@ -20,6 +22,12 @@ public class Operator {
     return location;
   }
   
+  public String getFullLocation() {
+    Location locationFound = Location.fromString(location);
+    String fullLocation = locationFound.getFullName();
+    return fullLocation;
+  }
+
   public String getOperatorID() {
     return operatorID;
   }
