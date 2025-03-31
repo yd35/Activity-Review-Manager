@@ -6,12 +6,12 @@ public class Operator {
 
   private String name;
   private String location;
-  private String operatorID;
+  private String operatorId;
 
-  public Operator(String name, String location, String operatorID) {
+  public Operator(String name, String location, String operatorId) {
     this.name = name;
     this.location = location;
-    this.operatorID = operatorID;
+    this.operatorId = operatorId;
   }
 
   public String getName() {
@@ -28,8 +28,8 @@ public class Operator {
     return fullLocation;
   }
 
-  public String getOperatorID() {
-    return operatorID;
+  public String getOperatorId() {
+    return operatorId;
   }
 
 }

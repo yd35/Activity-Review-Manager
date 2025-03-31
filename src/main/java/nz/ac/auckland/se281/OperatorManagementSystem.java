@@ -23,12 +23,12 @@ public class OperatorManagementSystem {
     } else if (count == 1) {
       MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
       for (Operator op : operators) {
-        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorID(), op.getFullLocation());
+        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
       }
     } else {
       MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(count), "s", ":");
       for (Operator op : operators) {
-        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorID(), op.getFullLocation());
+        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
       }
     }
   }
@@ -64,14 +64,14 @@ public class OperatorManagementSystem {
       }
     }
 
-    // Creating/concatenating the operatorID
-    String operatorID = operatorInitials + "-" + abbreviatedLocation + "-" + String.format("%03d", count);
+    // Creating/concatenating the operatorId
+    String operatorId = operatorInitials + "-" + abbreviatedLocation + "-" + String.format("%03d", count);
 
     // Creating and adding a new operator to the class level arraylist: operators
-    Operator operator = new Operator(operatorName, abbreviatedLocation, operatorID);
+    Operator operator = new Operator(operatorName, abbreviatedLocation, operatorId);
     operators.add(operator);
 
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorID, locationAsString);
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, locationAsString);
   }
 
   public void viewActivities(String operatorId) {
