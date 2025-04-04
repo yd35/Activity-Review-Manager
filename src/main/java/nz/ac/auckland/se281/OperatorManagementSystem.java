@@ -13,9 +13,17 @@ public class OperatorManagementSystem {
   public OperatorManagementSystem() {}
 
   public void searchOperators(String keyword) {
-    // TODO implement
-    
+    // Trim and normalise the keyword
     keyword = keyword.toLowerCase().trim();
+
+    // Create a searchAll variable
+    // (this might be overkill but I want to keep the code readable)
+    boolean searchAll = false;
+
+    // Set searchAll to true if the keyword is "*"
+    if (keyword.equals("*")) {
+      searchAll = true;
+    }
     
     // ArrayList that contains all operators that match the keyword
     ArrayList<Operator> matchingOperators = new ArrayList<>();
@@ -27,6 +35,7 @@ public class OperatorManagementSystem {
       String fullLocation = op.getFullStringLocation().toLowerCase();
       String abbreviatedLocation = op.getAbbreviatedStringLocation().toLowerCase();
 
+      // If a match is found, add that operator to the matchingOperators list
       if (name.contains(keyword) || fullLocation.contains(keyword) || abbreviatedLocation.contains(keyword)) {
         matchingOperators.add(op);
       }
@@ -37,40 +46,35 @@ public class OperatorManagementSystem {
     // Total number of matching operators
     int matchingCount = matchingOperators.size();
 
-    if (keyword.equals("*")) {
-      if (count == 0) {
-        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
-      } else if (count == 1) {
-        MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-        for (Operator op : operators) {
-          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
-        }
-      } else {
-        MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(count), "s", ":");
-        for (Operator op : operators) {
-          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
-        }
+    // Variables to use depending on the scenario
+    int numberOfOperatorsFound;
+    ArrayList<Operator> listOfOperatorsToSearch;
+
+    if (searchAll) {
+      numberOfOperatorsFound = count;
+      listOfOperatorsToSearch = operators;
+    } else {
+      numberOfOperatorsFound = matchingCount;
+      listOfOperatorsToSearch = matchingOperators;
+    }
+
+    // Depending on the number of operators matched, output the respective message(s)
+    if (numberOfOperatorsFound == 0) {
+      MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
+    } else if (numberOfOperatorsFound == 1) {
+      MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
+      for (Operator op : listOfOperatorsToSearch) {
+        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
       }
     } else {
-      if (matchingCount == 0) {
-        MessageCli.OPERATORS_FOUND.printMessage("are", "no", "s", ".");
-      } else if (matchingCount == 1) {
-        MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
-        for (Operator op : matchingOperators) {
-          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
-        }
-      } else {
-        MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(matchingCount), "s", ":");
-        for (Operator op : matchingOperators) {
-          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
-        }
+      MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(numberOfOperatorsFound), "s", ":");
+      for (Operator op : listOfOperatorsToSearch) {
+        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
       }
     }
   }
 
   public void createOperator(String operatorName, String location) {
-    // TODO implement
-    
     // Location of the operator created stored as type Location
     Location locationFound = Location.fromString(location);
 
