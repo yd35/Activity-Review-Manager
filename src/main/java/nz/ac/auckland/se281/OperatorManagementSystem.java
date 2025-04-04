@@ -20,12 +20,12 @@ public class OperatorManagementSystem {
     // ArrayList that contains all operators that match the keyword
     ArrayList<Operator> matchingOperators = new ArrayList<>();
 
-    // check if each operator in the list of operators has a name, location,
-    // or abbreviated location, that matches the keyword
+    // Check if each operator in the list of operators has a name, location,
+    // Or abbreviated location, that matches the keyword
     for (Operator op : operators) {
       String name = op.getName().toLowerCase();
-      String fullLocation = op.getFullLocation().toLowerCase();
-      String abbreviatedLocation = op.getLocation().toLowerCase();
+      String fullLocation = op.getFullStringLocation().toLowerCase();
+      String abbreviatedLocation = op.getAbbreviatedStringLocation().toLowerCase();
 
       if (name.contains(keyword) || fullLocation.contains(keyword) || abbreviatedLocation.contains(keyword)) {
         matchingOperators.add(op);
@@ -43,12 +43,12 @@ public class OperatorManagementSystem {
       } else if (count == 1) {
         MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
         for (Operator op : operators) {
-          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
+          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
         }
       } else {
         MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(count), "s", ":");
         for (Operator op : operators) {
-          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
+          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
         }
       }
     } else {
@@ -57,12 +57,12 @@ public class OperatorManagementSystem {
       } else if (matchingCount == 1) {
         MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
         for (Operator op : matchingOperators) {
-          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
+          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
         }
       } else {
         MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(matchingCount), "s", ":");
         for (Operator op : matchingOperators) {
-          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullLocation());
+          MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
         }
       }
     }
@@ -71,10 +71,13 @@ public class OperatorManagementSystem {
   public void createOperator(String operatorName, String location) {
     // TODO implement
     
+    // Location of the operator created stored as type Location
     Location locationFound = Location.fromString(location);
+
+    // Remove trailing whitespaces from the given operator name
     operatorName = operatorName.trim();
 
-    // Error handling for null or empty inputs
+    // Error handling for null or invalid inputs
     if (operatorName.length() < 3) {
       MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
       return;
@@ -83,41 +86,35 @@ public class OperatorManagementSystem {
       return;
     }
 
-    String locationAsString = locationFound.getFullName();
-    String abbreviatedLocation = locationFound.getLocationAbbreviation();
+    // Getting the full and abbreviated form of the locationFound
+    String fullStringLocation = locationFound.getFullName();
+    String abbreviatedStringLocation = locationFound.getLocationAbbreviation();
 
-    String operatorInitials = "";
-    String words[] = operatorName.split(" ");
-
-    // Checking if a duplicate operator exists
+    // Check if a duplicate operator exists
     for (Operator op : operators) {
-      if (op.getName().equals(operatorName) && op.getLocation().equals(abbreviatedLocation)) {
-        MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(operatorName, op.getFullLocation());
+      if (op.getName().equals(operatorName) && op.getAbbreviatedStringLocation().equals(abbreviatedStringLocation)) {
+        MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(operatorName, op.getFullStringLocation());
         return;
       }
-    }
-
-    // Loop through the operator name appending the first letter to operatorInitials
-    for (String word : words) {
-      operatorInitials += word.charAt(0);
     }
 
     int count = 1;
     // Loop through the operators to check if the operator already exists
     for (Operator op : operators) {
-      if (op.getLocation().equals(abbreviatedLocation)) {
+      if (op.getLocation().equals(locationFound)) {
         count++;
       }
     }
 
-    // Creating/concatenating the operatorId
-    String operatorId = operatorInitials + "-" + abbreviatedLocation + "-" + String.format("%03d", count);
+    String threeDigitNumber = String.format("%03d", count);
 
     // Creating and adding a new operator to the class level arraylist: operators
-    Operator operator = new Operator(operatorName, abbreviatedLocation, operatorId);
+    Operator operator = new Operator(operatorName, abbreviatedStringLocation, threeDigitNumber, locationFound);
     operators.add(operator);
 
-    MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, locationAsString);
+    String operatorId = operator.getOperatorId();
+
+    MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, fullStringLocation);
   }
 
   public void viewActivities(String operatorId) {

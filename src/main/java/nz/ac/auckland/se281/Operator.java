@@ -5,31 +5,51 @@ import nz.ac.auckland.se281.Types.Location;
 public class Operator {
 
   private String name;
-  private String location;
+  private String abbreviatedStringLocation;
+  private String threeDigitNumber;
+  
   private String operatorId;
 
-  public Operator(String name, String location, String operatorId) {
+  private Location location;
+
+  public Operator(String name, String stringLoc, String threeDigitNum, Location location) {
     this.name = name;
+    this.abbreviatedStringLocation = stringLoc;
+    this.threeDigitNumber = threeDigitNum;
     this.location = location;
-    this.operatorId = operatorId;
+    this.operatorId = this.getOperatorInitials() + "-" + abbreviatedStringLocation + "-" + threeDigitNumber;
   }
 
   public String getName() {
     return name;
   }
 
-  public String getLocation() {
-    return location;
+  public String getAbbreviatedStringLocation() {
+    return abbreviatedStringLocation;
   }
   
-  public String getFullLocation() {
-    Location locationFound = Location.fromString(location);
-    String fullLocation = locationFound.getFullName();
-    return fullLocation;
+  public String getFullStringLocation() {
+    return location.getFullName();
   }
 
   public String getOperatorId() {
     return operatorId;
+  }
+
+  public Location getLocation() {
+    return location;
+  }
+
+  private String getOperatorInitials() {
+    String operatorInitials = "";
+    String words[] = name.split(" ");
+
+    // Loop through the operator name appending the first letter to operatorInitials
+    for (String word : words) {
+      operatorInitials += word.charAt(0);
+    }
+
+    return operatorInitials;
   }
 
 }
