@@ -20,10 +20,12 @@ public class OperatorManagementSystem {
     // ArrayList that contains all operators that match the keyword
     ArrayList<Operator> matchingOperators = new ArrayList<>();
 
+    // check if each operator in the list of operators has a name, location,
+    // or abbreviated location, that matches the keyword
     for (Operator op : operators) {
       String name = op.getName().toLowerCase();
       String fullLocation = op.getFullLocation().toLowerCase();
-      String abbreviatedLocation = op.getLocation();
+      String abbreviatedLocation = op.getLocation().toLowerCase();
 
       if (name.contains(keyword) || fullLocation.contains(keyword) || abbreviatedLocation.contains(keyword)) {
         matchingOperators.add(op);
