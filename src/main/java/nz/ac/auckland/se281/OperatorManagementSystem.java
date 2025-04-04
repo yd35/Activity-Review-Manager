@@ -69,14 +69,18 @@ public class OperatorManagementSystem {
   public void createOperator(String operatorName, String location) {
     // TODO implement
     
+    Location locationFound = Location.fromString(location);
+    operatorName = operatorName.trim();
+
     // Error handling for null or empty inputs
-    if (operatorName.equals(null) || operatorName.trim().isEmpty()) {
+    if (operatorName.length() < 3) {
       MessageCli.OPERATOR_NOT_CREATED_INVALID_OPERATOR_NAME.printMessage(operatorName);
-    } else if (location.equals(null) || location.trim().isEmpty()) {
+      return;
+    } else if (locationFound == null) {
       MessageCli.OPERATOR_NOT_CREATED_INVALID_LOCATION.printMessage(location);
+      return;
     }
 
-    Location locationFound = Location.fromString(location);
     String locationAsString = locationFound.getFullName();
     String abbreviatedLocation = locationFound.getLocationAbbreviation();
 
