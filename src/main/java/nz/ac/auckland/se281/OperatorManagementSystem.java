@@ -122,7 +122,22 @@ public class OperatorManagementSystem {
   }
 
   public void viewActivities(String operatorId) {
-    // TODO implement
+    // If the operatorId does not exist in the list of operators, print the appropriate error message
+    boolean opExists = false;
+
+    for (Operator op : operators) {
+      String opId = op.getOperatorId();
+      if (opId.equals(operatorId)) {
+        opExists = true;
+        break;
+      }
+    }
+
+    if (!(opExists)) {
+      MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
+      return;
+    }
+
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
