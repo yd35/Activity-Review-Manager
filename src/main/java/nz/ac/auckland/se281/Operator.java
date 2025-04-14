@@ -1,8 +1,12 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
+
 import nz.ac.auckland.se281.Types.Location;
 
 public class Operator {
+
+  private ArrayList<Activity> activities = new ArrayList<>();
 
   private String name;
   private String abbreviatedStringLocation;
@@ -11,12 +15,6 @@ public class Operator {
   private String operatorId;
 
   private Location location;
-
-  public Operator(String stringLoc, String threeDigitNum) {
-    this.abbreviatedStringLocation = stringLoc;
-    this.threeDigitNumber = threeDigitNum;
-    this.operatorId = this.getOperatorInitials() + "-" + abbreviatedStringLocation + "-" + threeDigitNumber;
-  }
 
   public Operator(String name, String stringLoc, String threeDigitNum, Location location) {
     this.name = name;
@@ -56,6 +54,10 @@ public class Operator {
     }
 
     return operatorInitials;
+  }
+
+  public ArrayList<Activity> getActivities() {
+    return activities;
   }
 
 }

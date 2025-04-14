@@ -124,11 +124,13 @@ public class OperatorManagementSystem {
   public void viewActivities(String operatorId) {
     // If the operatorId does not exist in the list of operators, print the appropriate error message
     boolean opExists = false;
+    Operator operatorToView = null;
 
     for (Operator op : operators) {
       String opId = op.getOperatorId();
       if (opId.equals(operatorId)) {
         opExists = true;
+        operatorToView = op;
         break;
       }
     }
@@ -136,6 +138,10 @@ public class OperatorManagementSystem {
     if (!(opExists)) {
       MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
       return;
+    }
+
+    for (Activity activity : operatorToView.getActivities()) {
+      
     }
 
   }

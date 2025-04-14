@@ -2,15 +2,17 @@ package nz.ac.auckland.se281;
 
 import nz.ac.auckland.se281.Types.ActivityType;
 
-public class Activity extends Operator {
+public class Activity {
 
   private String activityName;
-  private ActivityType activityType; 
+  private ActivityType activityType;
   
-  public Activity(String stringLoc, String threeDigitNum, String activityName, ActivityType activityType) {
-    super(stringLoc, threeDigitNum);
+  private String operatorId;
+
+  public Activity(String activityName, ActivityType activityType, String operatorId) {
     this.activityName = activityName;
     this.activityType = activityType;
+    this.operatorId = operatorId;
   }
 
 }
