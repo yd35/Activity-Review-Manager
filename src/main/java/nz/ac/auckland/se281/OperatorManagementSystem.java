@@ -1,7 +1,6 @@
 package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
-
 import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
@@ -24,7 +23,7 @@ public class OperatorManagementSystem {
     if (keyword.equals("*")) {
       searchAll = true;
     }
-    
+
     // ArrayList that contains all operators that match the keyword
     ArrayList<Operator> matchingOperators = new ArrayList<>();
 
@@ -36,11 +35,13 @@ public class OperatorManagementSystem {
       String abbreviatedLocation = op.getAbbreviatedStringLocation().toLowerCase();
 
       // If a match is found, add that operator to the matchingOperators list
-      if (name.contains(keyword) || fullLocation.contains(keyword) || abbreviatedLocation.contains(keyword)) {
+      if (name.contains(keyword)
+          || fullLocation.contains(keyword)
+          || abbreviatedLocation.contains(keyword)) {
         matchingOperators.add(op);
       }
     }
-    
+
     // Total number of operators
     int count = operators.size();
     // Total number of matching operators
@@ -64,12 +65,15 @@ public class OperatorManagementSystem {
     } else if (numberOfOperatorsFound == 1) {
       MessageCli.OPERATORS_FOUND.printMessage("is", "1", "", ":");
       for (Operator op : listOfOperatorsToSearch) {
-        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
+        MessageCli.OPERATOR_ENTRY.printMessage(
+            op.getName(), op.getOperatorId(), op.getFullStringLocation());
       }
     } else {
-      MessageCli.OPERATORS_FOUND.printMessage("are", String.valueOf(numberOfOperatorsFound), "s", ":");
+      MessageCli.OPERATORS_FOUND.printMessage(
+          "are", String.valueOf(numberOfOperatorsFound), "s", ":");
       for (Operator op : listOfOperatorsToSearch) {
-        MessageCli.OPERATOR_ENTRY.printMessage(op.getName(), op.getOperatorId(), op.getFullStringLocation());
+        MessageCli.OPERATOR_ENTRY.printMessage(
+            op.getName(), op.getOperatorId(), op.getFullStringLocation());
       }
     }
   }
@@ -96,8 +100,10 @@ public class OperatorManagementSystem {
 
     // Check if a duplicate operator exists
     for (Operator op : operators) {
-      if (op.getName().equals(operatorName) && op.getAbbreviatedStringLocation().equals(abbreviatedStringLocation)) {
-        MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(operatorName, op.getFullStringLocation());
+      if (op.getName().equals(operatorName)
+          && op.getAbbreviatedStringLocation().equals(abbreviatedStringLocation)) {
+        MessageCli.OPERATOR_NOT_CREATED_ALREADY_EXISTS_SAME_LOCATION.printMessage(
+            operatorName, op.getFullStringLocation());
         return;
       }
     }
@@ -113,7 +119,8 @@ public class OperatorManagementSystem {
     String threeDigitNumber = String.format("%03d", count);
 
     // Creating and adding a new operator to the class level arraylist: operators
-    Operator operator = new Operator(operatorName, abbreviatedStringLocation, threeDigitNumber, locationFound);
+    Operator operator =
+        new Operator(operatorName, abbreviatedStringLocation, threeDigitNumber, locationFound);
     operators.add(operator);
 
     String operatorId = operator.getOperatorId();
@@ -122,7 +129,7 @@ public class OperatorManagementSystem {
   }
 
   public void viewActivities(String operatorId) {
-    // If the operatorId does not exist in the list of operators, print the appropriate error message
+    // Search the list of operators for the operator with the matching opId
     boolean opExists = false;
     Operator operatorToView = null;
 
@@ -135,15 +142,30 @@ public class OperatorManagementSystem {
       }
     }
 
+    // If the operatorId does not exist in the list of operators, print the appropriate error
+    // message
     if (!(opExists)) {
       MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
       return;
     }
 
-    for (Activity activity : operatorToView.getActivities()) {
-      
-    }
+    // Get the number of activities the operator has
+    int numberOfActivities = operatorToView.getActivities().size();
 
+    // Depending on the number of activities the operator has, output the respective message(s)
+    if (numberOfActivities == 0) {
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+    } else if (numberOfActivities == 1) {
+      MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "", ":");
+      for (Activity act : operatorToView.getActivities()) {
+        MessageCli.ACTIVITY_ENTRY.printMessage();
+      }
+    } else {
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", String.valueOf(numberOfActivities), "s", ":");
+      for (Activity act : operatorToView.getActivities()) {
+        MessageCli.ACTIVITY_ENTRY.printMessage();
+      }
+    }
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
