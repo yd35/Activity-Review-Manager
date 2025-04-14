@@ -111,13 +111,15 @@ public class OperatorManagementSystem {
     }
 
     int count = 1;
-    // Loop through the operators to check if the operator already exists
+    // Loop through the operators to check if an operator already exists,
+    // in the given location. If it does, increment count (aka opNumber)
     for (Operator op : operators) {
       if (op.getLocation().equals(locationFound)) {
         count++;
       }
     }
 
+    // Used for operatorId
     String threeDigitNumber = String.format("%03d", count);
 
     // Creating and adding a new operator to the class level arraylist: operators
@@ -130,23 +132,26 @@ public class OperatorManagementSystem {
     MessageCli.OPERATOR_CREATED.printMessage(operatorName, operatorId, fullStringLocation);
   }
 
-  public void viewActivities(String operatorId) {
+  // CUSTOM METHOD getOperator returns an operator, given an opId.
+  // If the opId is invalid, it returns null
+  public Operator getOperator(String operatorId) {
     // Search the list of operators for the operator with the matching opId
-    boolean opExists = false;
-    Operator operatorToView = null;
-
     for (Operator op : operators) {
       String opId = op.getOperatorId();
       if (opId.equals(operatorId)) {
-        opExists = true;
-        operatorToView = op;
-        break;
+        return op;
       }
     }
+    return null;
+  }
+
+  public void viewActivities(String operatorId) {
+    // Getting the operator we are working with
+    Operator operatorToView = getOperator(operatorId);
 
     // If the operatorId does not exist in the list of operators, print the appropriate error
     // message
-    if (!(opExists)) {
+    if (operatorToView == null) {
       MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
       return;
     }
@@ -171,17 +176,39 @@ public class OperatorManagementSystem {
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
+    Operator operatorToUse = getOperator(operatorId);
+    
     // Remove trailing whitespaces from the given activity name
     activityName = activityName.trim();
 
     // Error handling for invalid inputs
-    if (activityName.length() < 3) {
+    if (operatorToUse == null) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_OPERATOR_ID.printMessage(operatorId);
+      return;
+    } else if (activityName.length() < 3) {
       MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
       return;
     }
 
     // Type of activity is stored as type 'ActivityType'
     ActivityType activityFound = ActivityType.fromString(activityType);
+
+    // Converting the activity type to string so it can be printed correctly
+    String stringActivityType = activityFound.getName();
+
+    // Activity number
+    int count = operatorToUse.getActivities().size() + 1;
+
+    // Used for activity id
+    String activityNumber = String.format("%03d", count);
+
+    // Creating a new activity to add to the list of activities for 'this' operator
+    Activity activityToAdd = new Activity(activityName, activityFound, operatorId, activityNumber);
+    operatorToUse.addActivity(activityToAdd);
+
+    String activityId = activityToAdd.getActivityId();
+
+    MessageCli.ACTIVITY_CREATED.printMessage(activityName, activityId, stringActivityType, operatorToUse.getName());
 
   }
 

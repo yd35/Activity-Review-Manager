@@ -8,11 +8,14 @@ public class Activity {
   private ActivityType activityType;
   
   private String operatorId;
+  private String activityId;
 
-  public Activity(String activityName, ActivityType activityType, String operatorId) {
+  public Activity(String activityName, ActivityType activityType, String operatorId, String activityNumber) {
     this.activityName = activityName;
     this.activityType = activityType;
     this.operatorId = operatorId;
+    
+    this.activityId = operatorId + "-" + activityNumber;
   }
 
   public String getActivityName() {
@@ -25,6 +28,10 @@ public class Activity {
 
   public String getOperatorId() {
     return operatorId;
+  }
+
+  public String getActivityId() {
+    return activityId;
   }
 
 }
