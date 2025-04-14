@@ -1,6 +1,8 @@
 package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
+
+import nz.ac.auckland.se281.Types.ActivityType;
 import nz.ac.auckland.se281.Types.Location;
 
 public class OperatorManagementSystem {
@@ -169,7 +171,18 @@ public class OperatorManagementSystem {
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
-    // TODO implement
+    // Remove trailing whitespaces from the given activity name
+    activityName = activityName.trim();
+
+    // Error handling for invalid inputs
+    if (activityName.length() < 3) {
+      MessageCli.ACTIVITY_NOT_CREATED_INVALID_ACTIVITY_NAME.printMessage(activityName);
+      return;
+    }
+
+    // Type of activity is stored as type 'ActivityType'
+    ActivityType activityFound = ActivityType.fromString(activityType);
+
   }
 
   public void searchActivities(String keyword) {

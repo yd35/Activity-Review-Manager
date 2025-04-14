@@ -15,4 +15,16 @@ public class Activity {
     this.operatorId = operatorId;
   }
 
+  public String getActivityName() {
+    return activityName;
+  }
+
+  public ActivityType getActivityType() {
+    return activityType;
+  }
+
+  public String getOperatorId() {
+    return operatorId;
+  }
+
 }

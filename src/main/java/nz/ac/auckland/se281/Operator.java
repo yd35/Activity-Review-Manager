@@ -60,4 +60,8 @@ public class Operator {
     return activities;
   }
 
+  public void addActivity(Activity activity) {
+    this.activities.add(activity);
+  }
+
 }
