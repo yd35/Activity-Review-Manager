@@ -12,6 +12,12 @@ public class Operator {
 
   private Location location;
 
+  public Operator(String stringLoc, String threeDigitNum) {
+    this.abbreviatedStringLocation = stringLoc;
+    this.threeDigitNumber = threeDigitNum;
+    this.operatorId = this.getOperatorInitials() + "-" + abbreviatedStringLocation + "-" + threeDigitNumber;
+  }
+
   public Operator(String name, String stringLoc, String threeDigitNum, Location location) {
     this.name = name;
     this.abbreviatedStringLocation = stringLoc;
