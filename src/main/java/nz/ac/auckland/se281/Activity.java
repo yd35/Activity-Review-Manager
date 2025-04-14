@@ -26,6 +26,10 @@ public class Activity {
     return activityType;
   }
 
+  public String getStringActivityType() {
+    return activityType.getName();
+  }
+
   public String getOperatorId() {
     return operatorId;
   }

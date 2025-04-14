@@ -147,30 +147,30 @@ public class OperatorManagementSystem {
 
   public void viewActivities(String operatorId) {
     // Getting the operator we are working with
-    Operator operatorToView = getOperator(operatorId);
+    Operator operatorToUse = getOperator(operatorId);
 
     // If the operatorId does not exist in the list of operators, print the appropriate error
     // message
-    if (operatorToView == null) {
+    if (operatorToUse == null) {
       MessageCli.OPERATOR_NOT_FOUND.printMessage(operatorId);
       return;
     }
 
     // Get the number of activities the operator has
-    int numberOfActivities = operatorToView.getActivities().size();
+    int numberOfActivities = operatorToUse.getActivities().size();
 
     // Depending on the number of activities the operator has, output the respective message(s)
     if (numberOfActivities == 0) {
       MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
     } else if (numberOfActivities == 1) {
-      MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "", ":");
-      for (Activity act : operatorToView.getActivities()) {
-        MessageCli.ACTIVITY_ENTRY.printMessage();
+      MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+      for (Activity act : operatorToUse.getActivities()) {
+        MessageCli.ACTIVITY_ENTRY.printMessage(act.getActivityName(), act.getActivityId(), act.getStringActivityType(), operatorToUse.getName());
       }
     } else {
-      MessageCli.ACTIVITIES_FOUND.printMessage("are", String.valueOf(numberOfActivities), "s", ":");
-      for (Activity act : operatorToView.getActivities()) {
-        MessageCli.ACTIVITY_ENTRY.printMessage();
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", String.valueOf(numberOfActivities), "ies", ":");
+      for (Activity act : operatorToUse.getActivities()) {
+        MessageCli.ACTIVITY_ENTRY.printMessage(act.getActivityName(), act.getActivityId(), act.getStringActivityType(), operatorToUse.getName());
       }
     }
   }
