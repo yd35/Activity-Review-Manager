@@ -10,6 +10,9 @@ public class OperatorManagementSystem {
   // List of operators moved to the class level to be accessible in all methods
   private ArrayList<Operator> operators = new ArrayList<>();
 
+  // Global list of activities
+  private ArrayList<Activity> allActivities = new ArrayList<>();
+
   // Do not change the parameters of the constructor
   public OperatorManagementSystem() {}
 
@@ -205,6 +208,9 @@ public class OperatorManagementSystem {
     // Creating a new activity to add to the list of activities for 'this' operator
     Activity activityToAdd = new Activity(activityName, activityFound, operatorId, activityNumber);
     operatorToUse.addActivity(activityToAdd);
+
+    // Adding the activity to the list of 'all activities'
+    allActivities.add(activityToAdd);
 
     String activityId = activityToAdd.getActivityId();
 
