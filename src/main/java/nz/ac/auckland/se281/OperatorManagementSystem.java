@@ -219,7 +219,82 @@ public class OperatorManagementSystem {
   }
 
   public void searchActivities(String keyword) {
-    // TODO implement
+    // Trim and normalise the keyword
+    keyword = keyword.toLowerCase().trim();
+
+    // Create a searchAll variable
+    // (this might be overkill but I want to keep the code readable)
+    boolean searchAll = false;
+
+    // Set searchAll to true if the keyword is "*"
+    if (keyword.equals("*")) {
+      searchAll = true;
+    }
+
+    // ArrayList that contains all activities that match the keyword
+    ArrayList<Activity> matchingActivities = new ArrayList<>();
+
+    // Check if each operator in the list of operators has a
+    // operator location (maori, english, or abbrev), that matches the keyword
+    for (Operator op : operators) {
+      String fullLocation = op.getFullStringLocation().toLowerCase();
+      String abbreviatedLocation = op.getAbbreviatedStringLocation().toLowerCase();
+
+      // If a match is found, add the operators activities
+      // to the matchingActivities list
+      if (fullLocation.contains(keyword) || abbreviatedLocation.contains(keyword)) {
+        matchingActivities.addAll(op.getActivities());
+      }
+    }
+
+    // Check if each activity in the list of activities has a name or activityType
+    // that matches the keyword
+    for (Activity act : allActivities) {
+      String name = act.getActivityName().toLowerCase();
+      String activityType = act.getStringActivityType().toLowerCase();
+
+      // If a match is found, add that activity to the matchingActivities list
+      if (name.contains(keyword) || activityType.contains(keyword)) {
+        matchingActivities.add(act);
+      }
+    }
+
+    // Total number of activities
+    int count = allActivities.size();
+    // Total number of matching activities
+    int matchingCount = matchingActivities.size();
+
+    // Variables to use depending on the scenario
+    int numberOfActivitiesFound;
+    ArrayList<Activity> listOfActivitiesToSearch;
+
+    if (searchAll) {
+      numberOfActivitiesFound = count;
+      listOfActivitiesToSearch = allActivities;
+    } else {
+      numberOfActivitiesFound = matchingCount;
+      listOfActivitiesToSearch = matchingActivities;
+    }
+
+    // Depending on the number of activities matched, output the respective message(s)
+    if (numberOfActivitiesFound == 0) {
+      MessageCli.ACTIVITIES_FOUND.printMessage("are", "no", "ies", ".");
+    } else if (numberOfActivitiesFound == 1) {
+      MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
+      for (Activity act : listOfActivitiesToSearch) {
+        Operator op = getOperator(act.getOperatorId());
+        MessageCli.ACTIVITY_ENTRY.printMessage(
+          act.getActivityName(), act.getActivityId(), act.getStringActivityType(), op.getName());
+      }
+    } else {
+      MessageCli.ACTIVITIES_FOUND.printMessage(
+          "are", String.valueOf(numberOfActivitiesFound), "ies", ":");
+      for (Activity act : listOfActivitiesToSearch) {
+        Operator op = getOperator(act.getOperatorId());
+        MessageCli.ACTIVITY_ENTRY.printMessage(
+          act.getActivityName(), act.getActivityId(), act.getStringActivityType(), op.getName());
+      }
+    }
   }
 
   public void addPublicReview(String activityId, String[] options) {
