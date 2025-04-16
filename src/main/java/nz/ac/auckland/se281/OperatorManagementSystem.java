@@ -3,6 +3,7 @@ package nz.ac.auckland.se281;
 import java.util.ArrayList;
 import nz.ac.auckland.se281.Types.ActivityType;
 import nz.ac.auckland.se281.Types.Location;
+import nz.ac.auckland.se281.Types.ReviewType;
 
 public class OperatorManagementSystem {
 
@@ -319,6 +320,9 @@ public class OperatorManagementSystem {
   }
 
   public void addPublicReview(String activityId, String[] options) {
+    // Setting the reviewType
+    ReviewType reviewType = ReviewType.PUBLIC;
+
     // Getting the activity we are working with
     Activity activityToUse = getActivity(activityId);
 
@@ -327,6 +331,34 @@ public class OperatorManagementSystem {
       MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
       return;
     }
+
+    String reviewNumber = String.valueOf(activityToUse.reviews.size() + 1);
+
+    // Check if the review rating is valid (1-5)
+    int reviewRating = Integer.valueOf(options[2]);
+    if (reviewRating < 1) {
+      reviewRating = 1;
+    } else if (reviewRating > 5) {
+      reviewRating = 5;
+    }
+
+    // Creating a new review to add to the list of reviews for 'this' activity
+    PublicReview reviewToAdd = new PublicReview(
+        options[0], reviewRating, options[3], activityId, reviewNumber);
+    activityToUse.reviews.add(reviewToAdd);
+
+    String isAnonymous = options[1];
+    // Check if the review is anonymous or not
+    if (isAnonymous.equals("y")) {
+      reviewToAdd.setAnonymous(true);
+    } else if (isAnonymous.equals("n")) {
+      reviewToAdd.setAnonymous(false);
+    }
+
+    // TODO Check if the review is endorsed or not
+
+    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToAdd.getReviewId(), activityId);
+
   }
 
   public void addPrivateReview(String activityId, String[] options) {
