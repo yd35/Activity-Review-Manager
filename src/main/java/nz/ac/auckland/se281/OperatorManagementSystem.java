@@ -319,7 +319,14 @@ public class OperatorManagementSystem {
   }
 
   public void addPublicReview(String activityId, String[] options) {
-    // TODO implement
+    // Getting the activity we are working with
+    Activity activityToUse = getActivity(activityId);
+
+    // If the activityId does not exist in the list of activities, print the appropriate error
+    if (activityToUse == null) {
+      MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
+      return;
+    }
   }
 
   public void addPrivateReview(String activityId, String[] options) {
