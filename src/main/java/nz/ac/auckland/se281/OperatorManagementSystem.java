@@ -331,7 +331,33 @@ public class OperatorManagementSystem {
   }
 
   public void displayReviews(String activityId) {
-    // TODO implement
+    // Getting the activity we are working with
+    Activity activityToUse = getActivity(activityId);
+
+    // If the activityId does not exist in the list of activities, print the appropriate error
+    if (activityToUse == null) {
+      MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
+      return;
+    }
+    
+    // Get the number of reviews the activity has
+    int numberOfReviews = activityToUse.reviews.size();
+
+    // Depending on the number of reviews the activity has, output the respective message(s)
+    if (numberOfReviews == 0) {
+      MessageCli.REVIEWS_FOUND.printMessage("are", "no", "s", activityToUse.getActivityName());
+    } else if (numberOfReviews == 1) {
+      MessageCli.REVIEWS_FOUND.printMessage("is", "1", "", activityToUse.getActivityName());
+      for (Review rev : activityToUse.reviews) {
+        // print appropriate message
+      }
+    } else {
+      MessageCli.REVIEWS_FOUND.printMessage(
+          "are", String.valueOf(numberOfReviews), "s", ":");
+      for (Review rev : activityToUse.reviews) {
+        // print appropriate message
+      }
+    }
   }
 
   public void endorseReview(String reviewId) {
