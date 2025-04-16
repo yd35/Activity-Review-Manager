@@ -1,0 +1,29 @@
+package nz.ac.auckland.se281;
+
+public class PrivateReview extends Review {
+
+  // Private reviews are only visible to the reviewer and the operator of the activity
+  private String reviewerEmail;
+  private boolean followupRequested = false;
+
+  public PrivateReview(String name, int rating, String text, String activityId, String reviewNumber) {
+    super(name, rating, text, activityId, reviewNumber);
+  }
+
+  public void setReviewerEmail(String email) {
+    this.reviewerEmail = email;
+  }
+
+  public String getReviewerEmail() {
+    return reviewerEmail;
+  }
+
+  public void setFollowupRequested(boolean followupRequested) {
+    this.followupRequested = followupRequested;
+  }
+
+  public boolean isFollowupRequested() {
+    return followupRequested;
+  }
+
+}
