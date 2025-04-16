@@ -1,7 +1,6 @@
 package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
-
 import nz.ac.auckland.se281.Types.ActivityType;
 import nz.ac.auckland.se281.Types.Location;
 
@@ -168,19 +167,28 @@ public class OperatorManagementSystem {
     } else if (numberOfActivities == 1) {
       MessageCli.ACTIVITIES_FOUND.printMessage("is", "1", "y", ":");
       for (Activity act : operatorToUse.getActivities()) {
-        MessageCli.ACTIVITY_ENTRY.printMessage(act.getActivityName(), act.getActivityId(), act.getStringActivityType(), operatorToUse.getName());
+        MessageCli.ACTIVITY_ENTRY.printMessage(
+            act.getActivityName(),
+            act.getActivityId(),
+            act.getStringActivityType(),
+            operatorToUse.getName());
       }
     } else {
-      MessageCli.ACTIVITIES_FOUND.printMessage("are", String.valueOf(numberOfActivities), "ies", ":");
+      MessageCli.ACTIVITIES_FOUND.printMessage(
+          "are", String.valueOf(numberOfActivities), "ies", ":");
       for (Activity act : operatorToUse.getActivities()) {
-        MessageCli.ACTIVITY_ENTRY.printMessage(act.getActivityName(), act.getActivityId(), act.getStringActivityType(), operatorToUse.getName());
+        MessageCli.ACTIVITY_ENTRY.printMessage(
+            act.getActivityName(),
+            act.getActivityId(),
+            act.getStringActivityType(),
+            operatorToUse.getName());
       }
     }
   }
 
   public void createActivity(String activityName, String activityType, String operatorId) {
     Operator operatorToUse = getOperator(operatorId);
-    
+
     // Remove trailing whitespaces from the given activity name
     activityName = activityName.trim();
 
@@ -214,8 +222,8 @@ public class OperatorManagementSystem {
 
     String activityId = activityToAdd.getActivityId();
 
-    MessageCli.ACTIVITY_CREATED.printMessage(activityName, activityId, stringActivityType, operatorToUse.getName());
-
+    MessageCli.ACTIVITY_CREATED.printMessage(
+        activityName, activityId, stringActivityType, operatorToUse.getName());
   }
 
   public void searchActivities(String keyword) {
@@ -284,7 +292,7 @@ public class OperatorManagementSystem {
       for (Activity act : listOfActivitiesToSearch) {
         Operator op = getOperator(act.getOperatorId());
         MessageCli.ACTIVITY_ENTRY.printMessage(
-          act.getActivityName(), act.getActivityId(), act.getStringActivityType(), op.getName());
+            act.getActivityName(), act.getActivityId(), act.getStringActivityType(), op.getName());
       }
     } else {
       MessageCli.ACTIVITIES_FOUND.printMessage(
@@ -292,7 +300,7 @@ public class OperatorManagementSystem {
       for (Activity act : listOfActivitiesToSearch) {
         Operator op = getOperator(act.getOperatorId());
         MessageCli.ACTIVITY_ENTRY.printMessage(
-          act.getActivityName(), act.getActivityId(), act.getStringActivityType(), op.getName());
+            act.getActivityName(), act.getActivityId(), act.getStringActivityType(), op.getName());
       }
     }
   }

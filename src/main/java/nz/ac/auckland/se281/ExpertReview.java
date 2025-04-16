@@ -1,7 +1,6 @@
 package nz.ac.auckland.se281;
 
 import java.util.ArrayList;
-
 import nz.ac.auckland.se281.Types.ReviewType;
 
 public class ExpertReview extends Review {
@@ -11,7 +10,8 @@ public class ExpertReview extends Review {
 
   private boolean recommended = false;
 
-  public ExpertReview(String name, int rating, String text, String activityId, String reviewNumber) {
+  public ExpertReview(
+      String name, int rating, String text, String activityId, String reviewNumber) {
     super(name, rating, text, activityId, reviewNumber);
     this.reviewType = ReviewType.EXPERT;
   }
@@ -31,5 +31,4 @@ public class ExpertReview extends Review {
   public ArrayList<String> getImages() {
     return images;
   }
-
 }

@@ -8,7 +8,8 @@ public class PublicReview extends Review {
   private boolean isAnonymous = false;
   private boolean isEndorsed = false;
 
-  public PublicReview(String name, int rating, String text, String activityId, String reviewNumber) {
+  public PublicReview(
+      String name, int rating, String text, String activityId, String reviewNumber) {
     super(name, rating, text, activityId, reviewNumber);
     this.reviewType = ReviewType.PUBLIC;
   }
@@ -16,7 +17,7 @@ public class PublicReview extends Review {
   public void setAnonymous(boolean isAnonymous) {
     this.isAnonymous = isAnonymous;
   }
-  
+
   public boolean isAnonymous() {
     return isAnonymous;
   }
@@ -28,5 +29,4 @@ public class PublicReview extends Review {
   public boolean isEndorsed() {
     return isEndorsed;
   }
-
 }

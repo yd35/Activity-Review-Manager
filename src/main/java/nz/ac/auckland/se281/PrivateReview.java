@@ -8,7 +8,8 @@ public class PrivateReview extends Review {
   private String reviewerEmail;
   private boolean followupRequested = false;
 
-  public PrivateReview(String name, int rating, String text, String activityId, String reviewNumber) {
+  public PrivateReview(
+      String name, int rating, String text, String activityId, String reviewNumber) {
     super(name, rating, text, activityId, reviewNumber);
     this.reviewType = ReviewType.PRIVATE;
   }
@@ -28,5 +29,4 @@ public class PrivateReview extends Review {
   public boolean isFollowupRequested() {
     return followupRequested;
   }
-
 }

@@ -9,15 +9,15 @@ public abstract class Review {
   private String reviewerName;
   private int reviewRating;
   private String reviewText;
-  
+
   private String activityId;
   private String reviewId;
 
-  public Review (String name, int rating, String text, String activityId, String reviewNumber) {
+  public Review(String name, int rating, String text, String activityId, String reviewNumber) {
     this.reviewerName = name;
     this.reviewRating = rating;
     this.reviewText = text;
-  
+
     this.activityId = activityId;
     this.reviewId = activityId + "-R" + reviewNumber;
   }
@@ -45,5 +45,4 @@ public abstract class Review {
   public String getReviewId() {
     return reviewId;
   }
-  
 }
