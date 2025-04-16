@@ -1,6 +1,10 @@
 package nz.ac.auckland.se281;
 
-public class Review {
+import nz.ac.auckland.se281.Types.ReviewType;
+
+public abstract class Review {
+
+  protected ReviewType reviewType;
 
   private String reviewerName;
   private int reviewRating;
@@ -13,9 +17,13 @@ public class Review {
     this.reviewerName = name;
     this.reviewRating = rating;
     this.reviewText = text;
+  
     this.activityId = activityId;
-
     this.reviewId = activityId + "-R" + reviewNumber;
+  }
+
+  public ReviewType getReviewType() {
+    return reviewType;
   }
 
   public String getReviewerName() {

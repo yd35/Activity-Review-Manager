@@ -1,8 +1,12 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
+
 import nz.ac.auckland.se281.Types.ActivityType;
 
 public class Activity {
+
+  private ArrayList<Review> reviews = new ArrayList<>();
 
   private String activityName;
   private ActivityType activityType;

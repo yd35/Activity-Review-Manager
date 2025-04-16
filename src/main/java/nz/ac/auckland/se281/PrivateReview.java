@@ -1,5 +1,7 @@
 package nz.ac.auckland.se281;
 
+import nz.ac.auckland.se281.Types.ReviewType;
+
 public class PrivateReview extends Review {
 
   // Private reviews are only visible to the reviewer and the operator of the activity
@@ -8,6 +10,7 @@ public class PrivateReview extends Review {
 
   public PrivateReview(String name, int rating, String text, String activityId, String reviewNumber) {
     super(name, rating, text, activityId, reviewNumber);
+    this.reviewType = ReviewType.PRIVATE;
   }
 
   public void setReviewerEmail(String email) {
