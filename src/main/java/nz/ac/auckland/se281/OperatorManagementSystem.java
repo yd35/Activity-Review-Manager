@@ -297,6 +297,19 @@ public class OperatorManagementSystem {
     }
   }
 
+  // CUSTOM METHOD getActivity returns an activity, given an activityId.
+  // If the activityId is invalid, it returns null
+  public Activity getActivity(String activityId) {
+    // Search the list of activities for the activity with the matching actId
+    for (Activity act : allActivities) {
+      String actId = act.getActivityId();
+      if (actId.equals(activityId)) {
+        return act;
+      }
+    }
+    return null;
+  }
+
   public void addPublicReview(String activityId, String[] options) {
     // TODO implement
   }
