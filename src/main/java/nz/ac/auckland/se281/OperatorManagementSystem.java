@@ -466,6 +466,8 @@ public class OperatorManagementSystem {
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
               String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
+          
+          // Check if the review is endorsed or not
           if (publicRev.isEndorsed()) {
             MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
           }
@@ -476,13 +478,18 @@ public class OperatorManagementSystem {
               String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
 
+          // Check if a follow up email is needed or not 
           if (privateRev.isFollowupRequested()) {
+            // Check if the review is resolved or not
             if (privateRev.isResolved()) {
+              // Print the follow up response
               MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(privateRev.getFollowupResponse());
             } else {
+              // Print the follow up email needed message
               MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(privateRev.getReviewerEmail());
             }
           } else {
+            // Print the default message for follow up email not needed
             MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
           }
 
@@ -492,8 +499,20 @@ public class OperatorManagementSystem {
               String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
 
+          // Check if the review is recommended or not
           if (expertRev.isRecommended()) {
             MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
+          }
+
+          // Check if the review has images or not
+          if (expertRev.getImages().size() > 0) {
+            // Print the images in the review
+            String images = expertRev.getImages().get(0);
+            for (int i = 1; i < expertRev.getImages().size(); i++) {
+              images += "," + expertRev.getImages().get(i);
+            }
+            
+            MessageCli.REVIEW_ENTRY_IMAGES.printMessage(images);
           }
 
         }
@@ -507,6 +526,8 @@ public class OperatorManagementSystem {
     }
   }
 
+  // CUSTOM METHOD getReview returns a review, given a reviewId.
+  // If the reviewId is invalid, it returns null
   public Review getReview(String reviewId) {
     // Search the list of reviews for the review with the matching reviewId
     for (Activity act : allActivities) {
@@ -556,15 +577,36 @@ public class OperatorManagementSystem {
     // Check if the review is a private review or not
     if (reviewType == ReviewType.PRIVATE) {
       PrivateReview privateRev = (PrivateReview) reviewToUse;
+      // Set the follow up response to the given response
       privateRev.setResolved(true, response);
       MessageCli.REVIEW_RESOLVED.printMessage(reviewId);
     } else {
+      // Print the appropriate error message
       MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
     }
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {
-    // TODO implement
+    // Getting the review we are working with
+    Review reviewToUse = getReview(reviewId);
+
+    // If the reviewId does not exist in the list of reviews, print the appropriate error
+    if (reviewToUse == null) {
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+      return;
+    }
+
+    ReviewType reviewType = reviewToUse.getReviewType();
+
+    // Check if the review is an expert review or not
+    if (reviewType == ReviewType.EXPERT) {
+      ExpertReview expertRev = (ExpertReview) reviewToUse;
+      expertRev.addImage(imageName);
+      MessageCli.REVIEW_IMAGE_ADDED.printMessage(imageName, reviewId);
+    } else {
+      // Print the appropriate error message
+      MessageCli.REVIEW_IMAGE_NOT_ADDED_NOT_EXPERT.printMessage(reviewId);
+    }
   }
 
   public void displayTopActivities() {
