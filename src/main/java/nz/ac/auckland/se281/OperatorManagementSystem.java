@@ -488,7 +488,7 @@ public class OperatorManagementSystem {
           if (expertRev.isRecommended()) {
             MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
           }
-          
+
         }
       }
     } else {
@@ -500,8 +500,20 @@ public class OperatorManagementSystem {
     }
   }
 
+  public Review getReview(String reviewId) {
+    // Search the list of reviews for the review with the matching reviewId
+    for (Activity act : allActivities) {
+      for (Review rev : act.reviews) {
+        if (rev.getReviewId().equals(reviewId)) {
+          return rev;
+        }
+      }
+    }
+    return null;
+  }
+
   public void endorseReview(String reviewId) {
-    // TODO implement
+    
   }
 
   public void resolveReview(String reviewId, String response) {
