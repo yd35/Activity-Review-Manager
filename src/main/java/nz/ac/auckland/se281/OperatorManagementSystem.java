@@ -633,6 +633,35 @@ public class OperatorManagementSystem {
     return sum / numberOfReviews;
   }
 
+  // CUSTOM METHOD getTopActivity returns the activity with the highest average rating in a given location.
+  // If the location has no activities, only private reviews, or all activities have an average rating of 0, it returns null.
+  public Activity getTopActivity(ArrayList<Activity> activities) {
+    // If the activities arraylist is empty, return null
+    if (activities.size() == 0) {
+      return null;
+    }
+
+    // Get the first activity in the list to start with
+    Activity topActivity = activities.get(0);
+    int highestAverageRating = getAverageRating(topActivity);
+
+    // Loop through the activities and find the one with the highest average rating
+    for (Activity act : activities) {
+      int averageRating = getAverageRating(act);
+      if (averageRating > highestAverageRating) {
+        topActivity = act;
+        highestAverageRating = averageRating;
+      }
+    }
+
+    // If the highest average rating is 0, return null
+    if (highestAverageRating == 0) {
+      return null;
+    } else { // else return the activity with the highest average rating
+      return topActivity;
+    }
+  }
+
   public void displayTopActivities() {
     // Create arraylists to store the activities for each location
     ArrayList<Activity> aklActivities = new ArrayList<>();
@@ -684,5 +713,6 @@ public class OperatorManagementSystem {
 
     // We need to find the highest average rated activity in each location. Once found, we need to immediately print the location, activity name, and average rating.
     // To do this, we will create a method that takes in an activity and returns the average rating: getAverageRating().
+    // We will also create a method that takes in an arraylist of activities and returns the activity with the highest average rating: getTopActivity().
   }
 }
