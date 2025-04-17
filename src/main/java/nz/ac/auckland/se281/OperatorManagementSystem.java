@@ -322,7 +322,8 @@ public class OperatorManagementSystem {
   // CUSTOM METHOD addReview adds a review to the list of reviews for the given activityId.
   // If the activityId or reviewType is invalid, it returns null
   // Else returns the review that was added
-  public Review addReview(String name, int rating, String text, String activityId, ReviewType reviewType) {
+  public Review addReview(
+      String name, int rating, String text, String activityId, ReviewType reviewType) {
     // Getting the activity we are working with
     Activity activityToUse = getActivity(activityId);
 
@@ -344,14 +345,11 @@ public class OperatorManagementSystem {
     Review reviewToAdd;
     // Creating a new review to add to the list of reviews for 'this' activity
     if (reviewType == ReviewType.PUBLIC) {
-      reviewToAdd = new PublicReview(
-          name, rating, text, activityId, reviewNumber);
+      reviewToAdd = new PublicReview(name, rating, text, activityId, reviewNumber);
     } else if (reviewType == ReviewType.PRIVATE) {
-      reviewToAdd = new PrivateReview(
-          name, rating, text, activityId, reviewNumber);
+      reviewToAdd = new PrivateReview(name, rating, text, activityId, reviewNumber);
     } else if (reviewType == ReviewType.EXPERT) {
-      reviewToAdd = new ExpertReview(
-          name, rating, text, activityId, reviewNumber);
+      reviewToAdd = new ExpertReview(name, rating, text, activityId, reviewNumber);
     } else {
       return null;
     }
@@ -368,11 +366,14 @@ public class OperatorManagementSystem {
     int reviewRating = Integer.valueOf(options[2]);
 
     // Create a new review and cast it to type PublicReview
-    PublicReview reviewToUse = (PublicReview) addReview(options[0], reviewRating, options[3], activityId, reviewType);
+    PublicReview reviewToUse =
+        (PublicReview) addReview(options[0], reviewRating, options[3], activityId, reviewType);
 
     // If the activity was not found or if there was any error creating the review, exit the command
     // NOTE: The error message is already taken care of and printed by addReview()
-    if (reviewToUse == null) {return;}
+    if (reviewToUse == null) {
+      return;
+    }
 
     String isAnonymous = options[1];
     // Check if the review is anonymous or not
@@ -382,7 +383,8 @@ public class OperatorManagementSystem {
       reviewToUse.setAnonymous(false);
     }
 
-    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), getActivity(activityId).getActivityName());
+    MessageCli.REVIEW_ADDED.printMessage(
+        reviewType.getName(), reviewToUse.getReviewId(), getActivity(activityId).getActivityName());
   }
 
   public void addPrivateReview(String activityId, String[] options) {
@@ -393,11 +395,14 @@ public class OperatorManagementSystem {
     int reviewRating = Integer.valueOf(options[2]);
 
     // Create a new review and cast it to type PrivateReview
-    PrivateReview reviewToUse = (PrivateReview) addReview(options[0], reviewRating, options[3], activityId, reviewType);
+    PrivateReview reviewToUse =
+        (PrivateReview) addReview(options[0], reviewRating, options[3], activityId, reviewType);
 
     // If the activity was not found or if there was any error creating the review, exit the command
     // NOTE: The error message is already taken care of and printed by addReview()
-    if (reviewToUse == null) {return;}
+    if (reviewToUse == null) {
+      return;
+    }
 
     // Setting and assigning the reviewer's email to the review
     String reviewerEmail = options[1];
@@ -408,10 +413,12 @@ public class OperatorManagementSystem {
     if (followupRequested.equals("y")) {
       reviewToUse.setFollowupRequested(true);
     } else if (followupRequested.equals("n")) {
-      reviewToUse.setFollowupRequested(false);;
+      reviewToUse.setFollowupRequested(false);
+      ;
     }
 
-    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), getActivity(activityId).getActivityName());
+    MessageCli.REVIEW_ADDED.printMessage(
+        reviewType.getName(), reviewToUse.getReviewId(), getActivity(activityId).getActivityName());
   }
 
   public void addExpertReview(String activityId, String[] options) {
@@ -422,11 +429,14 @@ public class OperatorManagementSystem {
     int reviewRating = Integer.valueOf(options[1]);
 
     // Create a new review and cast it to type ExpertReview
-    ExpertReview reviewToUse = (ExpertReview) addReview(options[0], reviewRating, options[2], activityId, reviewType);
+    ExpertReview reviewToUse =
+        (ExpertReview) addReview(options[0], reviewRating, options[2], activityId, reviewType);
 
     // If the activity was not found or if there was any error creating the review, exit the command
     // NOTE: The error message is already taken care of and printed by addReview()
-    if (reviewToUse == null) {return;}
+    if (reviewToUse == null) {
+      return;
+    }
 
     String recommended = options[3];
     // Check if the review is recommended or not
@@ -436,7 +446,8 @@ public class OperatorManagementSystem {
       reviewToUse.setRecommended(false);
     }
 
-    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), getActivity(activityId).getActivityName());
+    MessageCli.REVIEW_ADDED.printMessage(
+        reviewType.getName(), reviewToUse.getReviewId(), getActivity(activityId).getActivityName());
   }
 
   public void displayReviews(String activityId) {
@@ -448,7 +459,7 @@ public class OperatorManagementSystem {
       MessageCli.ACTIVITY_NOT_FOUND.printMessage(activityId);
       return;
     }
-    
+
     // Get the number of reviews the activity has
     int numberOfReviews = activityToUse.reviews.size();
 
@@ -461,9 +472,13 @@ public class OperatorManagementSystem {
         if (rev instanceof PublicReview) {
           PublicReview publicRev = (PublicReview) rev;
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-              String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
+              String.valueOf(rev.getReviewRating()),
+              String.valueOf(5),
+              rev.getReviewType().toString(),
+              rev.getReviewId(),
+              rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
-          
+
           // Check if the review is endorsed or not
           if (publicRev.isEndorsed()) {
             MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
@@ -472,10 +487,14 @@ public class OperatorManagementSystem {
         } else if (rev instanceof PrivateReview) {
           PrivateReview privateRev = (PrivateReview) rev;
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-              String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
+              String.valueOf(rev.getReviewRating()),
+              String.valueOf(5),
+              rev.getReviewType().toString(),
+              rev.getReviewId(),
+              rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
 
-          // Check if a follow up email is needed or not 
+          // Check if a follow up email is needed or not
           if (privateRev.isFollowupRequested()) {
             // Check if the review is resolved or not
             if (privateRev.isResolved()) {
@@ -493,7 +512,11 @@ public class OperatorManagementSystem {
         } else if (rev instanceof ExpertReview) {
           ExpertReview expertRev = (ExpertReview) rev;
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-              String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
+              String.valueOf(rev.getReviewRating()),
+              String.valueOf(5),
+              rev.getReviewType().toString(),
+              rev.getReviewId(),
+              rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
 
           // Check if the review is recommended or not
@@ -508,10 +531,9 @@ public class OperatorManagementSystem {
             for (int i = 1; i < expertRev.getImages().size(); i++) {
               images += "," + expertRev.getImages().get(i);
             }
-            
+
             MessageCli.REVIEW_ENTRY_IMAGES.printMessage(images);
           }
-
         }
       }
     } else {
@@ -521,9 +543,13 @@ public class OperatorManagementSystem {
         if (rev instanceof PublicReview) {
           PublicReview publicRev = (PublicReview) rev;
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-              String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
+              String.valueOf(rev.getReviewRating()),
+              String.valueOf(5),
+              rev.getReviewType().toString(),
+              rev.getReviewId(),
+              rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
-          
+
           // Check if the review is endorsed or not
           if (publicRev.isEndorsed()) {
             MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
@@ -532,10 +558,14 @@ public class OperatorManagementSystem {
         } else if (rev instanceof PrivateReview) {
           PrivateReview privateRev = (PrivateReview) rev;
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-              String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
+              String.valueOf(rev.getReviewRating()),
+              String.valueOf(5),
+              rev.getReviewType().toString(),
+              rev.getReviewId(),
+              rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
 
-          // Check if a follow up email is needed or not 
+          // Check if a follow up email is needed or not
           if (privateRev.isFollowupRequested()) {
             // Check if the review is resolved or not
             if (privateRev.isResolved()) {
@@ -553,7 +583,11 @@ public class OperatorManagementSystem {
         } else if (rev instanceof ExpertReview) {
           ExpertReview expertRev = (ExpertReview) rev;
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
-              String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
+              String.valueOf(rev.getReviewRating()),
+              String.valueOf(5),
+              rev.getReviewType().toString(),
+              rev.getReviewId(),
+              rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
 
           // Check if the review is recommended or not
@@ -568,10 +602,9 @@ public class OperatorManagementSystem {
             for (int i = 1; i < expertRev.getImages().size(); i++) {
               images += "," + expertRev.getImages().get(i);
             }
-            
+
             MessageCli.REVIEW_ENTRY_IMAGES.printMessage(images);
           }
-
         }
       }
     }
@@ -603,7 +636,7 @@ public class OperatorManagementSystem {
     }
 
     ReviewType reviewType = reviewToUse.getReviewType();
-    
+
     // Check if the review is a public review or not
     if (reviewType == ReviewType.PUBLIC) {
       PublicReview publicRev = (PublicReview) reviewToUse;
@@ -626,7 +659,7 @@ public class OperatorManagementSystem {
     }
 
     ReviewType reviewType = reviewToUse.getReviewType();
-    
+
     // Check if the review is a private review or not
     if (reviewType == ReviewType.PRIVATE) {
       PrivateReview privateRev = (PrivateReview) reviewToUse;
@@ -687,8 +720,10 @@ public class OperatorManagementSystem {
     return sum / numberOfReviews;
   }
 
-  // CUSTOM METHOD getTopActivity returns the activity with the highest average rating in a given location.
-  // If the location has no activities, only private reviews, or all activities have an average rating of 0, it returns null.
+  // CUSTOM METHOD getTopActivity returns the activity with the highest average rating in a given
+  // location.
+  // If the location has no activities, only private reviews, or all activities have an average
+  // rating of 0, it returns null.
   public Activity getTopActivity(ArrayList<Activity> activities) {
     // If the activities arraylist is empty, return null
     if (activities.size() == 0) {
@@ -727,16 +762,21 @@ public class OperatorManagementSystem {
     ArrayList<Activity> chcActivities = new ArrayList<>();
     ArrayList<Activity> dudActivities = new ArrayList<>();
 
-    // Loop through the global list of activities and add the activities to the respective location arraylist
+    // Loop through the global list of activities and add the activities to the respective location
+    // arraylist
     for (Activity act : allActivities) {
       // We need to get the location of the activity
       // The location is 3 characters long and is the following section of the operatorId:
       // "WACT-AKL-001" -> "AKL" or another example "VBJ-AKL-002" -> "AKL"
-      // Therefore, the location is a substring of the operatorId, however, we do not know the starting index of it and it can vary from opId to opId
+      // Therefore, the location is a substring of the operatorId, however, we do not know the
+      // starting index of it and it can vary from opId to opId
       String operatorId = act.getOperatorId();
 
-      // The location is the substring of the operatorId, starting from the first "-" to the second "-"
-      String location = operatorId.substring(operatorId.indexOf("-") + 1, operatorId.indexOf("-", operatorId.indexOf("-") + 1)); 
+      // The location is the substring of the operatorId, starting from the first "-" to the second
+      // "-"
+      String location =
+          operatorId.substring(
+              operatorId.indexOf("-") + 1, operatorId.indexOf("-", operatorId.indexOf("-") + 1));
       switch (location) {
         case "AKL":
           aklActivities.add(act);
@@ -765,16 +805,22 @@ public class OperatorManagementSystem {
       }
     }
 
-    // We need to find the highest average rated activity in each location. Once found, we need to immediately print the location, activity name, and average rating.
-    // To do this, we will create a method that takes in an activity and returns the average rating: getAverageRating().
-    // We will also create a method that takes in an arraylist of activities and returns the activity with the highest average rating: getTopActivity().
+    // We need to find the highest average rated activity in each location. Once found, we need to
+    // immediately print the location, activity name, and average rating.
+    // To do this, we will create a method that takes in an activity and returns the average rating:
+    // getAverageRating().
+    // We will also create a method that takes in an arraylist of activities and returns the
+    // activity with the highest average rating: getTopActivity().
 
     // Getting the top activity in each location and printing it
     // If the top activity is null, print the appropriate message
     Activity aklTopActivity = getTopActivity(aklActivities);
     if (aklTopActivity != null) {
       int aklAverageRating = getAverageRating(aklTopActivity);
-      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.AKL.getFullName(), aklTopActivity.getActivityName(), String.valueOf(aklAverageRating));
+      MessageCli.TOP_ACTIVITY.printMessage(
+          Types.Location.AKL.getFullName(),
+          aklTopActivity.getActivityName(),
+          String.valueOf(aklAverageRating));
     } else {
       MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.AKL.getFullName());
     }
@@ -782,7 +828,10 @@ public class OperatorManagementSystem {
     Activity hlzTopActivity = getTopActivity(hlzActivities);
     if (hlzTopActivity != null) {
       int hlzAverageRating = getAverageRating(hlzTopActivity);
-      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.HLZ.getFullName(), hlzTopActivity.getActivityName(), String.valueOf(hlzAverageRating));
+      MessageCli.TOP_ACTIVITY.printMessage(
+          Types.Location.HLZ.getFullName(),
+          hlzTopActivity.getActivityName(),
+          String.valueOf(hlzAverageRating));
     } else {
       MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.HLZ.getFullName());
     }
@@ -790,7 +839,10 @@ public class OperatorManagementSystem {
     Activity trgTopActivity = getTopActivity(trgActivities);
     if (trgTopActivity != null) {
       int trgAverageRating = getAverageRating(trgTopActivity);
-      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.TRG.getFullName(), trgTopActivity.getActivityName(), String.valueOf(trgAverageRating));
+      MessageCli.TOP_ACTIVITY.printMessage(
+          Types.Location.TRG.getFullName(),
+          trgTopActivity.getActivityName(),
+          String.valueOf(trgAverageRating));
     } else {
       MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.TRG.getFullName());
     }
@@ -798,7 +850,10 @@ public class OperatorManagementSystem {
     Activity tuoTopActivity = getTopActivity(tuoActivities);
     if (tuoTopActivity != null) {
       int tuoAverageRating = getAverageRating(tuoTopActivity);
-      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.TUO.getFullName(), tuoTopActivity.getActivityName(), String.valueOf(tuoAverageRating));
+      MessageCli.TOP_ACTIVITY.printMessage(
+          Types.Location.TUO.getFullName(),
+          tuoTopActivity.getActivityName(),
+          String.valueOf(tuoAverageRating));
     } else {
       MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.TUO.getFullName());
     }
@@ -806,7 +861,10 @@ public class OperatorManagementSystem {
     Activity wlgTopActivity = getTopActivity(wlgActivities);
     if (wlgTopActivity != null) {
       int wlgAverageRating = getAverageRating(wlgTopActivity);
-      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.WLG.getFullName(), wlgTopActivity.getActivityName(), String.valueOf(wlgAverageRating));
+      MessageCli.TOP_ACTIVITY.printMessage(
+          Types.Location.WLG.getFullName(),
+          wlgTopActivity.getActivityName(),
+          String.valueOf(wlgAverageRating));
     } else {
       MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.WLG.getFullName());
     }
@@ -814,7 +872,10 @@ public class OperatorManagementSystem {
     Activity nsnTopActivity = getTopActivity(nsnActivities);
     if (nsnTopActivity != null) {
       int nsnAverageRating = getAverageRating(nsnTopActivity);
-      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.NSN.getFullName(), nsnTopActivity.getActivityName(), String.valueOf(nsnAverageRating));
+      MessageCli.TOP_ACTIVITY.printMessage(
+          Types.Location.NSN.getFullName(),
+          nsnTopActivity.getActivityName(),
+          String.valueOf(nsnAverageRating));
     } else {
       MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.NSN.getFullName());
     }
@@ -822,7 +883,10 @@ public class OperatorManagementSystem {
     Activity chcTopActivity = getTopActivity(chcActivities);
     if (chcTopActivity != null) {
       int chcAverageRating = getAverageRating(chcTopActivity);
-      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.CHC.getFullName(), chcTopActivity.getActivityName(), String.valueOf(chcAverageRating));
+      MessageCli.TOP_ACTIVITY.printMessage(
+          Types.Location.CHC.getFullName(),
+          chcTopActivity.getActivityName(),
+          String.valueOf(chcAverageRating));
     } else {
       MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.CHC.getFullName());
     }
@@ -830,7 +894,10 @@ public class OperatorManagementSystem {
     Activity dudTopActivity = getTopActivity(dudActivities);
     if (dudTopActivity != null) {
       int dudAverageRating = getAverageRating(dudTopActivity);
-      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.DUD.getFullName(), dudTopActivity.getActivityName(), String.valueOf(dudAverageRating));
+      MessageCli.TOP_ACTIVITY.printMessage(
+          Types.Location.DUD.getFullName(),
+          dudTopActivity.getActivityName(),
+          String.valueOf(dudAverageRating));
     } else {
       MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.DUD.getFullName());
     }

@@ -44,5 +44,4 @@ public class PrivateReview extends Review {
   public boolean isResolved() {
     return isResolved;
   }
-
 }

@@ -16,7 +16,7 @@ public class PublicReview extends Review {
 
   public void setAnonymous(boolean isAnonymous) {
     this.isAnonymous = isAnonymous;
-    if (isAnonymous) { 
+    if (isAnonymous) {
       this.setReviewerName("Anonymous");
     }
   }
