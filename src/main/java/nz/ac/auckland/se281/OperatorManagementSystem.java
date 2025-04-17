@@ -469,7 +469,7 @@ public class OperatorManagementSystem {
           if (publicRev.isEndorsed()) {
             MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
           }
-          
+
         } else if (rev instanceof PrivateReview) {
           PrivateReview privateRev = (PrivateReview) rev;
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
@@ -477,7 +477,11 @@ public class OperatorManagementSystem {
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
 
           if (privateRev.isFollowupRequested()) {
-            MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(privateRev.getReviewerEmail());
+            if (privateRev.isResolved()) {
+              MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(privateRev.getFollowupResponse());
+            } else {
+              MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(privateRev.getReviewerEmail());
+            }
           } else {
             MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
           }
@@ -538,7 +542,25 @@ public class OperatorManagementSystem {
   }
 
   public void resolveReview(String reviewId, String response) {
-    // TODO implement
+    // Getting the review we are working with
+    Review reviewToUse = getReview(reviewId);
+
+    // If the reviewId does not exist in the list of reviews, print the appropriate error
+    if (reviewToUse == null) {
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+      return;
+    }
+
+    ReviewType reviewType = reviewToUse.getReviewType();
+    
+    // Check if the review is a private review or not
+    if (reviewType == ReviewType.PRIVATE) {
+      PrivateReview privateRev = (PrivateReview) reviewToUse;
+      privateRev.setResolved(true, response);
+      MessageCli.REVIEW_RESOLVED.printMessage(reviewId);
+    } else {
+      MessageCli.REVIEW_NOT_RESOLVED.printMessage(reviewId);
+    }
   }
 
   public void uploadReviewImage(String reviewId, String imageName) {
