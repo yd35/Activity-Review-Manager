@@ -516,9 +516,63 @@ public class OperatorManagementSystem {
       }
     } else {
       MessageCli.REVIEWS_FOUND.printMessage(
-          "are", String.valueOf(numberOfReviews), "s", ":");
+          "are", String.valueOf(numberOfReviews), "s", activityToUse.getActivityName());
       for (Review rev : activityToUse.reviews) {
-        // print appropriate message
+        if (rev instanceof PublicReview) {
+          PublicReview publicRev = (PublicReview) rev;
+          MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+              String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
+          MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
+          
+          // Check if the review is endorsed or not
+          if (publicRev.isEndorsed()) {
+            MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
+          }
+
+        } else if (rev instanceof PrivateReview) {
+          PrivateReview privateRev = (PrivateReview) rev;
+          MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+              String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
+          MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
+
+          // Check if a follow up email is needed or not 
+          if (privateRev.isFollowupRequested()) {
+            // Check if the review is resolved or not
+            if (privateRev.isResolved()) {
+              // Print the follow up response
+              MessageCli.REVIEW_ENTRY_RESOLVED.printMessage(privateRev.getFollowupResponse());
+            } else {
+              // Print the follow up email needed message
+              MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(privateRev.getReviewerEmail());
+            }
+          } else {
+            // Print the default message for follow up email not needed
+            MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
+          }
+
+        } else if (rev instanceof ExpertReview) {
+          ExpertReview expertRev = (ExpertReview) rev;
+          MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+              String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
+          MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
+
+          // Check if the review is recommended or not
+          if (expertRev.isRecommended()) {
+            MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
+          }
+
+          // Check if the review has images or not
+          if (expertRev.getImages().size() > 0) {
+            // Print the images in the review
+            String images = expertRev.getImages().get(0);
+            for (int i = 1; i < expertRev.getImages().size(); i++) {
+              images += "," + expertRev.getImages().get(i);
+            }
+            
+            MessageCli.REVIEW_ENTRY_IMAGES.printMessage(images);
+          }
+
+        }
       }
     }
   }
