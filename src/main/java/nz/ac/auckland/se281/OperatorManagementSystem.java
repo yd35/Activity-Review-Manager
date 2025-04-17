@@ -714,5 +714,71 @@ public class OperatorManagementSystem {
     // We need to find the highest average rated activity in each location. Once found, we need to immediately print the location, activity name, and average rating.
     // To do this, we will create a method that takes in an activity and returns the average rating: getAverageRating().
     // We will also create a method that takes in an arraylist of activities and returns the activity with the highest average rating: getTopActivity().
+
+    // Getting the top activity in each location and printing it
+    // If the top activity is null, print the appropriate message
+    Activity aklTopActivity = getTopActivity(aklActivities);
+    if (aklTopActivity != null) {
+      int aklAverageRating = getAverageRating(aklTopActivity);
+      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.AKL.getFullName(), aklTopActivity.getActivityName(), String.valueOf(aklAverageRating));
+    } else {
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.AKL.getFullName());
+    }
+
+    Activity hlzTopActivity = getTopActivity(hlzActivities);
+    if (hlzTopActivity != null) {
+      int hlzAverageRating = getAverageRating(hlzTopActivity);
+      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.HLZ.getFullName(), hlzTopActivity.getActivityName(), String.valueOf(hlzAverageRating));
+    } else {
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.HLZ.getFullName());
+    }
+
+    Activity trgTopActivity = getTopActivity(trgActivities);
+    if (trgTopActivity != null) {
+      int trgAverageRating = getAverageRating(trgTopActivity);
+      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.TRG.getFullName(), trgTopActivity.getActivityName(), String.valueOf(trgAverageRating));
+    } else {
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.TRG.getFullName());
+    }
+
+    Activity tuoTopActivity = getTopActivity(tuoActivities);
+    if (tuoTopActivity != null) {
+      int tuoAverageRating = getAverageRating(tuoTopActivity);
+      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.TUO.getFullName(), tuoTopActivity.getActivityName(), String.valueOf(tuoAverageRating));
+    } else {
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.TUO.getFullName());
+    }
+
+    Activity wlgTopActivity = getTopActivity(wlgActivities);
+    if (wlgTopActivity != null) {
+      int wlgAverageRating = getAverageRating(wlgTopActivity);
+      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.WLG.getFullName(), wlgTopActivity.getActivityName(), String.valueOf(wlgAverageRating));
+    } else {
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.WLG.getFullName());
+    }
+
+    Activity nsnTopActivity = getTopActivity(nsnActivities);
+    if (nsnTopActivity != null) {
+      int nsnAverageRating = getAverageRating(nsnTopActivity);
+      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.NSN.getFullName(), nsnTopActivity.getActivityName(), String.valueOf(nsnAverageRating));
+    } else {
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.NSN.getFullName());
+    }
+
+    Activity chcTopActivity = getTopActivity(chcActivities);
+    if (chcTopActivity != null) {
+      int chcAverageRating = getAverageRating(chcTopActivity);
+      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.CHC.getFullName(), chcTopActivity.getActivityName(), String.valueOf(chcAverageRating));
+    } else {
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.CHC.getFullName());
+    }
+
+    Activity dudTopActivity = getTopActivity(dudActivities);
+    if (dudTopActivity != null) {
+      int dudAverageRating = getAverageRating(dudTopActivity);
+      MessageCli.TOP_ACTIVITY.printMessage(Types.Location.DUD.getFullName(), dudTopActivity.getActivityName(), String.valueOf(dudAverageRating));
+    } else {
+      MessageCli.NO_REVIEWED_ACTIVITIES.printMessage(Types.Location.DUD.getFullName());
+    }
   }
 }
