@@ -382,10 +382,7 @@ public class OperatorManagementSystem {
       reviewToUse.setAnonymous(false);
     }
 
-    // TODO Check if the review is endorsed or not
-
     MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), getActivity(activityId).getActivityName());
-
   }
 
   public void addPrivateReview(String activityId, String[] options) {
@@ -540,6 +537,7 @@ public class OperatorManagementSystem {
     return null;
   }
 
+  // Only public reviews can be endorsed
   public void endorseReview(String reviewId) {
     // Getting the review we are working with
     Review reviewToUse = getReview(reviewId);
@@ -562,6 +560,7 @@ public class OperatorManagementSystem {
     }
   }
 
+  // Only private reviews can be resolved
   public void resolveReview(String reviewId, String response) {
     // Getting the review we are working with
     Review reviewToUse = getReview(reviewId);
@@ -586,6 +585,7 @@ public class OperatorManagementSystem {
     }
   }
 
+  // Only expert reviews can have images uploaded to them
   public void uploadReviewImage(String reviewId, String imageName) {
     // Getting the review we are working with
     Review reviewToUse = getReview(reviewId);
