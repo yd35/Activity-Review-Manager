@@ -466,7 +466,10 @@ public class OperatorManagementSystem {
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
               String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
-
+          if (publicRev.isEndorsed()) {
+            MessageCli.REVIEW_ENTRY_ENDORSED.printMessage();
+          }
+          
         } else if (rev instanceof PrivateReview) {
           PrivateReview privateRev = (PrivateReview) rev;
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
@@ -513,7 +516,25 @@ public class OperatorManagementSystem {
   }
 
   public void endorseReview(String reviewId) {
+    // Getting the review we are working with
+    Review reviewToUse = getReview(reviewId);
+
+    // If the reviewId does not exist in the list of reviews, print the appropriate error
+    if (reviewToUse == null) {
+      MessageCli.REVIEW_NOT_FOUND.printMessage(reviewId);
+      return;
+    }
+
+    ReviewType reviewType = reviewToUse.getReviewType();
     
+    // Check if the review is a public review or not
+    if (reviewType == ReviewType.PUBLIC) {
+      PublicReview publicRev = (PublicReview) reviewToUse;
+      publicRev.setEndorsed(true);
+      MessageCli.REVIEW_ENDORSED.printMessage(reviewId);
+    } else {
+      MessageCli.REVIEW_NOT_ENDORSED.printMessage(reviewId);
+    }
   }
 
   public void resolveReview(String reviewId, String response) {
