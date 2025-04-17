@@ -384,7 +384,7 @@ public class OperatorManagementSystem {
 
     // TODO Check if the review is endorsed or not
 
-    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), activityId);
+    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), getActivity(activityId).getActivityName());
 
   }
 
@@ -414,7 +414,7 @@ public class OperatorManagementSystem {
       reviewToUse.setFollowupRequested(false);;
     }
 
-    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), activityId);
+    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), getActivity(activityId).getActivityName());
   }
 
   public void addExpertReview(String activityId, String[] options) {
@@ -439,7 +439,7 @@ public class OperatorManagementSystem {
       reviewToUse.setRecommended(false);
     }
 
-    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), activityId);
+    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), getActivity(activityId).getActivityName());
   }
 
   public void displayReviews(String activityId) {
