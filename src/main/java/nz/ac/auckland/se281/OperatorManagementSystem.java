@@ -609,6 +609,30 @@ public class OperatorManagementSystem {
     }
   }
 
+  // CUSTOM METHOD getAverageRating returns the average rating of the activity
+  // If the activity has no reviews, it returns 0
+  public int getAverageRating(Activity activity) {
+    // Get the number of reviews the activity has
+    int numberOfReviews = activity.reviews.size();
+
+    // If the activity has no reviews, return 0
+    if (numberOfReviews == 0) {
+      return 0;
+    }
+
+    // Get the sum of the ratings
+    int sum = 0;
+    for (Review rev : activity.reviews) {
+      // Calculate the sum only for public and expert reviews
+      if (rev instanceof PublicReview || rev instanceof ExpertReview) {
+        sum += rev.getReviewRating();
+      }
+    }
+
+    // Return the average rating
+    return sum / numberOfReviews;
+  }
+
   public void displayTopActivities() {
     // Create arraylists to store the activities for each location
     ArrayList<Activity> aklActivities = new ArrayList<>();
@@ -659,5 +683,6 @@ public class OperatorManagementSystem {
     }
 
     // We need to find the highest average rated activity in each location. Once found, we need to immediately print the location, activity name, and average rating.
+    // To do this, we will create a method that takes in an activity and returns the average rating: getAverageRating().
   }
 }
