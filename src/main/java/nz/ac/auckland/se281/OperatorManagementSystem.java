@@ -389,11 +389,57 @@ public class OperatorManagementSystem {
   }
 
   public void addPrivateReview(String activityId, String[] options) {
-    // TODO implement
+    // Setting the reviewType
+    ReviewType reviewType = ReviewType.PRIVATE;
+
+    // Setting the reviewRating to an int
+    int reviewRating = Integer.valueOf(options[2]);
+
+    // Create a new review and cast it to type PrivateReview
+    PrivateReview reviewToUse = (PrivateReview) addReview(options[0], reviewRating, options[3], activityId, reviewType);
+
+    // If the activity was not found or if there was any error creating the review, exit the command
+    // NOTE: The error message is already taken care of and printed by addReview()
+    if (reviewToUse == null) {return;}
+
+    // Setting and assigning the reviewer's email to the review
+    String reviewerEmail = options[1];
+    reviewToUse.setReviewerEmail(reviewerEmail);
+
+    String followupRequested = options[4];
+    // Check if the follow up email is needed or not
+    if (followupRequested.equals("y")) {
+      reviewToUse.setFollowupRequested(true);
+    } else if (followupRequested.equals("n")) {
+      reviewToUse.setFollowupRequested(false);;
+    }
+
+    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), activityId);
   }
 
   public void addExpertReview(String activityId, String[] options) {
-    // TODO implement
+    // Setting the reviewType
+    ReviewType reviewType = ReviewType.EXPERT;
+
+    // Setting the reviewRating to an int
+    int reviewRating = Integer.valueOf(options[1]);
+
+    // Create a new review and cast it to type ExpertReview
+    ExpertReview reviewToUse = (ExpertReview) addReview(options[0], reviewRating, options[2], activityId, reviewType);
+
+    // If the activity was not found or if there was any error creating the review, exit the command
+    // NOTE: The error message is already taken care of and printed by addReview()
+    if (reviewToUse == null) {return;}
+
+    String recommended = options[3];
+    // Check if the review is recommended or not
+    if (recommended.equals("y")) {
+      reviewToUse.setRecommended(true);
+    } else if (recommended.equals("n")) {
+      reviewToUse.setRecommended(false);
+    }
+
+    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), activityId);
   }
 
   public void displayReviews(String activityId) {
