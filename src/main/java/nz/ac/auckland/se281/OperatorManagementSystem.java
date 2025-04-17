@@ -319,45 +319,72 @@ public class OperatorManagementSystem {
     return null;
   }
 
-  public void addPublicReview(String activityId, String[] options) {
-    // Setting the reviewType
-    ReviewType reviewType = ReviewType.PUBLIC;
-
+  // CUSTOM METHOD addReview adds a review to the list of reviews for the given activityId.
+  // If the activityId or reviewType is invalid, it returns null
+  // Else returns the review that was added
+  public Review addReview(String name, int rating, String text, String activityId, ReviewType reviewType) {
     // Getting the activity we are working with
     Activity activityToUse = getActivity(activityId);
 
     // If the activityId does not exist in the list of activities, print the appropriate error
     if (activityToUse == null) {
       MessageCli.REVIEW_NOT_ADDED_INVALID_ACTIVITY_ID.printMessage(activityId);
-      return;
+      return null;
     }
 
     String reviewNumber = String.valueOf(activityToUse.reviews.size() + 1);
 
     // Check if the review rating is valid (1-5)
-    int reviewRating = Integer.valueOf(options[2]);
-    if (reviewRating < 1) {
-      reviewRating = 1;
-    } else if (reviewRating > 5) {
-      reviewRating = 5;
+    if (rating < 1) {
+      rating = 1;
+    } else if (rating > 5) {
+      rating = 5;
     }
 
+    Review reviewToAdd;
     // Creating a new review to add to the list of reviews for 'this' activity
-    PublicReview reviewToAdd = new PublicReview(
-        options[0], reviewRating, options[3], activityId, reviewNumber);
+    if (reviewType == ReviewType.PUBLIC) {
+      reviewToAdd = new PublicReview(
+          name, rating, text, activityId, reviewNumber);
+    } else if (reviewType == ReviewType.PRIVATE) {
+      reviewToAdd = new PrivateReview(
+          name, rating, text, activityId, reviewNumber);
+    } else if (reviewType == ReviewType.EXPERT) {
+      reviewToAdd = new ExpertReview(
+          name, rating, text, activityId, reviewNumber);
+    } else {
+      return null;
+    }
+
     activityToUse.reviews.add(reviewToAdd);
+    return reviewToAdd;
+  }
+
+  public void addPublicReview(String activityId, String[] options) {
+    // Setting the reviewType
+    ReviewType reviewType = ReviewType.PUBLIC;
+
+    // Setting the reviewRating to an int
+    int reviewRating = Integer.valueOf(options[2]);
+
+    // Create a new review and cast it to type PublicReview
+    PublicReview reviewToUse = (PublicReview) addReview(options[0], reviewRating, options[3], activityId, reviewType);
+
+    // If the activity was not found or if there was any error creating the review, exit the command
+    // NOTE: The error message is already taken care of and printed by addReview()
+    if (reviewToUse == null) {return;}
 
     String isAnonymous = options[1];
     // Check if the review is anonymous or not
     if (isAnonymous.equals("y")) {
-      reviewToAdd.setAnonymous(true);
+      reviewToUse.setAnonymous(true);
     } else if (isAnonymous.equals("n")) {
-      reviewToAdd.setAnonymous(false);
+      reviewToUse.setAnonymous(false);
     }
 
     // TODO Check if the review is endorsed or not
 
-    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToAdd.getReviewId(), activityId);
+    MessageCli.REVIEW_ADDED.printMessage(reviewType.getName(), reviewToUse.getReviewId(), activityId);
 
   }
 
