@@ -466,22 +466,29 @@ public class OperatorManagementSystem {
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
               String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
+
         } else if (rev instanceof PrivateReview) {
           PrivateReview privateRev = (PrivateReview) rev;
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
               String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
+
           if (privateRev.isFollowupRequested()) {
             MessageCli.REVIEW_ENTRY_FOLLOW_UP.printMessage(privateRev.getReviewerEmail());
           } else {
             MessageCli.REVIEW_ENTRY_RESOLVED.printMessage("-");
           }
+
         } else if (rev instanceof ExpertReview) {
           ExpertReview expertRev = (ExpertReview) rev;
           MessageCli.REVIEW_ENTRY_HEADER.printMessage(
               String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
           MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
-          // TODO Logic here
+
+          if (expertRev.isRecommended()) {
+            MessageCli.REVIEW_ENTRY_RECOMMENDED.printMessage();
+          }
+          
         }
       }
     } else {
