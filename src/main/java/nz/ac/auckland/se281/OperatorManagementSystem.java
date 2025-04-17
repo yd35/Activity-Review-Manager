@@ -461,7 +461,9 @@ public class OperatorManagementSystem {
     } else if (numberOfReviews == 1) {
       MessageCli.REVIEWS_FOUND.printMessage("is", "1", "", activityToUse.getActivityName());
       for (Review rev : activityToUse.reviews) {
-        // print appropriate message
+        MessageCli.REVIEW_ENTRY_HEADER.printMessage(
+            String.valueOf(rev.getReviewRating()), String.valueOf(5),rev.getReviewType().toString(), rev.getReviewId(), rev.getReviewerName());
+        MessageCli.REVIEW_ENTRY_REVIEW_TEXT.printMessage(rev.getReviewText());
       }
     } else {
       MessageCli.REVIEWS_FOUND.printMessage(
