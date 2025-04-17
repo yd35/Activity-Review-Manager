@@ -610,6 +610,54 @@ public class OperatorManagementSystem {
   }
 
   public void displayTopActivities() {
-    // TODO implement
+    // Create arraylists to store the activities for each location
+    ArrayList<Activity> aklActivities = new ArrayList<>();
+    ArrayList<Activity> hlzActivities = new ArrayList<>();
+    ArrayList<Activity> trgActivities = new ArrayList<>();
+    ArrayList<Activity> tuoActivities = new ArrayList<>();
+    ArrayList<Activity> wlgActivities = new ArrayList<>();
+    ArrayList<Activity> nsnActivities = new ArrayList<>();
+    ArrayList<Activity> chcActivities = new ArrayList<>();
+    ArrayList<Activity> dudActivities = new ArrayList<>();
+
+    // Loop through the global list of activities and add the activities to the respective location arraylist
+    for (Activity act : allActivities) {
+      // We need to get the location of the activity
+      // The location is 3 characters long and is the following section of the operatorId:
+      // "WACT-AKL-001" -> "AKL" or another example "VBJ-AKL-002" -> "AKL"
+      // Therefore, the location is a substring of the operatorId, however, we do not know the starting index of it and it can vary from opId to opId
+      String operatorId = act.getOperatorId();
+
+      // The location is the substring of the operatorId, starting from the first "-" to the second "-"
+      String location = operatorId.substring(operatorId.indexOf("-") + 1, operatorId.indexOf("-", operatorId.indexOf("-") + 1)); 
+      switch (location) {
+        case "AKL":
+          aklActivities.add(act);
+          break;
+        case "HLZ":
+          hlzActivities.add(act);
+          break;
+        case "TRG":
+          trgActivities.add(act);
+          break;
+        case "TUO":
+          tuoActivities.add(act);
+          break;
+        case "WLG":
+          wlgActivities.add(act);
+          break;
+        case "NSN":
+          nsnActivities.add(act);
+          break;
+        case "CHC":
+          chcActivities.add(act);
+          break;
+        case "DUD":
+          dudActivities.add(act);
+          break;
+      }
+    }
+
+    // We need to find the highest average rated activity in each location. Once found, we need to immediately print the location, activity name, and average rating.
   }
 }
