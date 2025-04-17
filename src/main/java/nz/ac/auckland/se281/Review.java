@@ -30,6 +30,10 @@ public abstract class Review {
     return reviewerName;
   }
 
+  protected void setReviewerName(String name) {
+    this.reviewerName = name;
+  }
+
   public int getReviewRating() {
     return reviewRating;
   }
