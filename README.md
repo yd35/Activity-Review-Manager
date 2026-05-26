@@ -1,30 +1,25 @@
 # Activity Review Manager
 
-This repository contains an academic project: a Java CLI management system for tourism/activity operators. It supports creating and searching operators, adding activities, recording public, private, and expert reviews, uploading expert review image references, resolving reviews, and ranking top activities by location based on review data.
+Activity Review Manager is an academic Java CLI project for managing tourism operators, activities, and reviews. The system supports operator search, activity registration, multiple review types, review follow-up, and location-based activity ranking.
+
+The project focuses on organising related data through clear object-oriented structure while handling different review workflows from the command line.
 
 ## Features
 
-- Create and search tourism/activity operators.
-- Add activities under registered operators.
-- Record public, private, and expert reviews.
-- Store image references for expert reviews.
-- Resolve reviews that need follow-up.
-- Rank top activities by location using review ratings.
+- Creates and searches tourism/activity operators
+- Adds activities under registered operators
+- Records public, private, and expert reviews
+- Stores image references for expert reviews
+- Resolves reviews that require follow-up
+- Ranks top activities by location using review ratings
 
 ## Tech Stack
 
 - Java
-- Maven
-- Maven Wrapper
+- Maven / Maven Wrapper
 - JUnit 4
 
 ## Commands
-
-Run tests:
-
-```bash
-./mvnw clean test
-```
 
 Run the application:
 
@@ -32,17 +27,25 @@ Run the application:
 ./mvnw clean compile exec:java@run
 ```
 
-On Windows:
+Run tests:
+
+```bash
+./mvnw clean test
+```
+
+On Windows, use `mvnw.cmd` instead of `./mvnw`:
 
 ```powershell
-.\mvnw.cmd clean test
 .\mvnw.cmd clean compile exec:java@run
+.\mvnw.cmd clean test
 ```
 
 ## Local Configuration
 
-`codestyle.config` is a local-only course tooling configuration file. It is ignored by Git and must not be committed or shared publicly.
+`codestyle.config` is a local-only configuration file used for course tooling. It is ignored by Git and should not be committed or shared publicly.
 
 ## License
 
-No license is currently provided because this is coursework based on starter/template material.
+No open-source license is currently provided for this repository.
+
+This project is shared publicly for portfolio and educational viewing purposes only. It includes academic project structure and starter/template material, so please do not copy, redistribute, or reuse the code without permission.
